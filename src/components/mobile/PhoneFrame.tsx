@@ -8,6 +8,7 @@ interface PhoneFrameProps {
   language: 'fa' | 'en';
   persianNumerals: boolean;
   toastMessage: string | null;
+  nativeMode?: boolean;
   onNavigate: (screen: AppScreen) => void;
   children: React.ReactNode;
 }
@@ -17,6 +18,7 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
   language,
   persianNumerals,
   toastMessage,
+  nativeMode = false,
   onNavigate,
   children,
 }) => {
@@ -30,22 +32,21 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
     { id: 'library', label: isEn ? 'Library' : 'کتابخانه', icon: Bookmark },
   ];
 
-  return (
+  const innerContent = (
     <div
-      className="relative mx-auto w-full max-w-[392px] h-[804px] max-h-[calc(100vh-116px)] min-h-[620px] rounded-[46px] p-[11px] flex flex-col shrink-0 transition-shadow duration-200"
+      className={
+        nativeMode
+          ? 'relative w-full h-dvh overflow-hidden flex flex-col paper-texture'
+          : 'relative w-full h-full rounded-[36px] overflow-hidden flex flex-col paper-texture'
+      }
       style={{
-        backgroundColor: 'var(--phone-frame)',
-        boxShadow: 'var(--shadow-editorial)',
-        border: '1px solid var(--phone-bezel)',
+        backgroundColor: 'var(--bg-canvas)',
+        paddingTop: nativeMode ? 'env(safe-area-inset-top)' : undefined,
       }}
+      dir="rtl"
     >
-      {/* Subtle Android inner screen */}
-      <div
-        className="relative w-full h-full rounded-[36px] overflow-hidden flex flex-col paper-texture"
-        style={{ backgroundColor: 'var(--bg-canvas)' }}
-        dir="rtl"
-      >
-        {/* Minimal Android status bar */}
+      {/* Minimal Android status bar (preview only) */}
+      {!nativeMode && (
         <div className="shrink-0 h-8 px-6 flex items-center justify-between text-[11px] font-medium text-[var(--text-ink)] select-none">
           <span className="tabular-nums">{toPersianDigits('14:35', persianNumerals)}</span>
           <div
@@ -59,31 +60,33 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
             </span>
           </div>
         </div>
+      )}
 
-        {/* Main Scrollable Screen Area */}
-        <div className="flex-1 min-h-0 relative overflow-hidden">
-          {activeScreen === 'article' ? (
-            <div className="h-full">{children}</div>
-          ) : (
-            <div className="h-full overflow-y-auto phone-scroll">{children}</div>
-          )}
+      {/* Main Scrollable Screen Area */}
+      <div className="flex-1 min-h-0 relative overflow-hidden">
+        {activeScreen === 'article' ? (
+          <div className="h-full">{children}</div>
+        ) : (
+          <div className="h-full overflow-y-auto phone-scroll">{children}</div>
+        )}
 
-          {/* In-app Persian Toast */}
-          {toastMessage && (
-            <div className="absolute bottom-4 inset-x-4 z-40 flex justify-center pointer-events-none animate-fade-rise">
-              <div className="px-4 py-2 rounded-full bg-[#29483D] text-[#FDFBF6] dark:bg-[#EFECE3] dark:text-[#171B18] text-[12px] font-medium shadow-lg">
-                {toastMessage}
-              </div>
+        {/* In-app Persian Toast */}
+        {toastMessage && (
+          <div className="absolute bottom-4 inset-x-4 z-40 flex justify-center pointer-events-none animate-fade-rise">
+            <div className="px-4 py-2 rounded-full bg-[#29483D] text-[#FDFBF6] dark:bg-[#EFECE3] dark:text-[#171B18] text-[12px] font-medium shadow-lg">
+              {toastMessage}
             </div>
-          )}
-        </div>
+          </div>
+        )}
+      </div>
 
-        {/* Android Material 3 Inspired Bottom Navigation */}
-        {showBottomNav && (
-          <nav
-            aria-label="ناوبری اصلی اپلیکیشن"
-            className="shrink-0 border-t border-[var(--border-hairline)] backdrop-blur-md bg-[var(--bg-surface)]/92"
-          >
+      {/* Android Material 3 Inspired Bottom Navigation */}
+      {showBottomNav && (
+        <nav
+          aria-label="ناوبری اصلی اپلیکیشن"
+          className="shrink-0 border-t border-[var(--border-hairline)] backdrop-blur-md bg-[var(--bg-surface)]/92"
+          style={{ paddingBottom: nativeMode ? 'env(safe-area-inset-bottom)' : undefined }}
+        >
             <div className="grid grid-cols-4 h-[64px] px-2 items-center">
               {navItems.map((item) => {
                 const Icon = item.icon;
@@ -118,23 +121,46 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
                 );
               })}
             </div>
-            {/* Android Gesture Pill */}
-            <div className="h-3.5 flex items-center justify-center">
-              <div className="w-24 h-1 rounded-full bg-[var(--border-strong)] opacity-60" />
-            </div>
+            {/* Android Gesture Pill (preview only) */}
+            {!nativeMode && (
+              <div className="h-3.5 flex items-center justify-center">
+                <div className="w-24 h-1 rounded-full bg-[var(--border-strong)] opacity-60" />
+              </div>
+            )}
           </nav>
         )}
 
-        {/* Gesture pill on full-screen views */}
+        {/* Gesture pill / bottom safe area on full-screen views */}
         {!showBottomNav && (
           <div
-            className="shrink-0 h-4 flex items-center justify-center"
-            style={{ backgroundColor: 'var(--bg-canvas)' }}
+            className="shrink-0 flex items-center justify-center"
+            style={{
+              backgroundColor: 'var(--bg-canvas)',
+              height: nativeMode ? 'env(safe-area-inset-bottom)' : '16px',
+            }}
           >
-            <div className="w-24 h-1 rounded-full bg-[var(--border-strong)] opacity-60" />
+            {!nativeMode && (
+              <div className="w-24 h-1 rounded-full bg-[var(--border-strong)] opacity-60" />
+            )}
           </div>
         )}
       </div>
+  );
+
+  if (nativeMode) {
+    return innerContent;
+  }
+
+  return (
+    <div
+      className="relative mx-auto w-full max-w-[392px] h-[804px] max-h-[calc(100vh-116px)] min-h-[620px] rounded-[46px] p-[11px] flex flex-col shrink-0 transition-shadow duration-200"
+      style={{
+        backgroundColor: 'var(--phone-frame)',
+        boxShadow: 'var(--shadow-editorial)',
+        border: '1px solid var(--phone-bezel)',
+      }}
+    >
+      {innerContent}
     </div>
   );
 };

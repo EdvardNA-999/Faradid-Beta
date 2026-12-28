@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import {
   Bookmark,
   BookOpen,
@@ -371,6 +372,120 @@ export default function App() {
     { id: 'settings', label: 'تنظیمات', icon: Settings },
   ];
 
+  const isNative = Capacitor.isNativePlatform();
+
+  const mobileApp = (
+    <PhoneFrame
+      activeScreen={activeScreen}
+      language={state.language}
+      persianNumerals={state.persianNumerals}
+      toastMessage={toastMessage}
+      nativeMode={isNative}
+      onNavigate={navigateScreen}
+    >
+      {activeScreen === 'home' && (
+        <HomeView
+          bookmarks={state.bookmarks}
+          persianNumerals={state.persianNumerals}
+          language={state.language}
+          readingProgress={state.readingProgress}
+          onOpenArticle={openArticle}
+          onToggleBookmark={toggleBookmark}
+          onOpenCategory={(catId) => {
+            setSelectedCategoryId(catId);
+            setPrevScreen('encyclopedia');
+            setActiveScreen('encyclopedia');
+          }}
+          onOpenSettings={() => {
+            setPrevScreen('home');
+            setActiveScreen('settings');
+          }}
+          onOpenSearch={() => navigateScreen('search')}
+        />
+      )}
+
+      {activeScreen === 'encyclopedia' && (
+        <EncyclopediaView
+          selectedCategoryId={selectedCategoryId}
+          persianNumerals={state.persianNumerals}
+          language={state.language}
+          onSelectCategory={setSelectedCategoryId}
+          onOpenArticle={openArticle}
+        />
+      )}
+
+      {activeScreen === 'article' && (
+        <ArticleView
+          article={activeArticle}
+          isBookmarked={state.bookmarks.includes(activeArticle.id)}
+          isOffline={state.offlineIds.includes(activeArticle.id)}
+          fontSize={state.fontSize}
+          comfortableSpacing={state.comfortableSpacing}
+          justifiedText={state.justifiedText}
+          persianNumerals={state.persianNumerals}
+          distractionFree={state.distractionFree}
+          language={state.language}
+          collections={state.collections}
+          initialProgress={state.readingProgress[activeArticle.id] ?? 10}
+          onBack={() => setActiveScreen(prevScreen === 'article' ? 'home' : prevScreen)}
+          onToggleBookmark={toggleBookmark}
+          onToggleOffline={toggleOffline}
+          onUpdateProgress={updateProgress}
+          onChangeFontSize={setFontSize}
+          onToggleArticleInCollection={toggleArticleInCollection}
+          onOpenArticle={openArticle}
+        />
+      )}
+
+      {activeScreen === 'search' && (
+        <SearchView
+          recentSearches={state.recentSearches}
+          persianNumerals={state.persianNumerals}
+          language={state.language}
+          onAddRecentSearch={addRecentSearch}
+          onRemoveRecentSearch={removeRecentSearch}
+          onClearRecentSearches={clearRecentSearches}
+          onOpenArticle={openArticle}
+        />
+      )}
+
+      {activeScreen === 'library' && (
+        <LibraryView
+          bookmarks={state.bookmarks}
+          offlineIds={state.offlineIds}
+          readingProgress={state.readingProgress}
+          history={state.history}
+          collections={state.collections}
+          persianNumerals={state.persianNumerals}
+          language={state.language}
+          onOpenArticle={openArticle}
+          onToggleBookmark={toggleBookmark}
+          onToggleOffline={toggleOffline}
+          onCreateCollection={createCollection}
+          onDeleteCollection={deleteCollection}
+          onClearHistory={clearHistory}
+        />
+      )}
+
+      {activeScreen === 'settings' && (
+        <SettingsView
+          state={state}
+          onBack={() => setActiveScreen(prevScreen === 'settings' ? 'home' : prevScreen)}
+          onSetTheme={setThemeMode}
+          onSetFontSize={setFontSize}
+          onSetLanguage={setLanguage}
+          onTogglePref={togglePref}
+          onToggleNotification={toggleNotification}
+          onClearOffline={clearOffline}
+        />
+      )}
+    </PhoneFrame>
+  );
+
+  if (isNative) {
+    return mobileApp;
+  }
+
   return (
     <div
       className="min-h-screen flex flex-col transition-colors duration-200 paper-texture"
@@ -550,110 +665,7 @@ export default function App() {
 
             {/* Interactive Android Phone Column */}
             <div className="lg:col-span-7 flex justify-center order-1 lg:order-2 lg:sticky lg:top-24">
-              <PhoneFrame
-                activeScreen={activeScreen}
-                language={state.language}
-                persianNumerals={state.persianNumerals}
-                toastMessage={toastMessage}
-                onNavigate={navigateScreen}
-              >
-                {activeScreen === 'home' && (
-                  <HomeView
-                    bookmarks={state.bookmarks}
-                    persianNumerals={state.persianNumerals}
-                    language={state.language}
-                    readingProgress={state.readingProgress}
-                    onOpenArticle={openArticle}
-                    onToggleBookmark={toggleBookmark}
-                    onOpenCategory={(catId) => {
-                      setSelectedCategoryId(catId);
-                      setPrevScreen('encyclopedia');
-                      setActiveScreen('encyclopedia');
-                    }}
-                    onOpenSettings={() => {
-                      setPrevScreen('home');
-                      setActiveScreen('settings');
-                    }}
-                    onOpenSearch={() => navigateScreen('search')}
-                  />
-                )}
-
-                {activeScreen === 'encyclopedia' && (
-                  <EncyclopediaView
-                    selectedCategoryId={selectedCategoryId}
-                    persianNumerals={state.persianNumerals}
-                    language={state.language}
-                    onSelectCategory={setSelectedCategoryId}
-                    onOpenArticle={openArticle}
-                  />
-                )}
-
-                {activeScreen === 'article' && (
-                  <ArticleView
-                    article={activeArticle}
-                    isBookmarked={state.bookmarks.includes(activeArticle.id)}
-                    isOffline={state.offlineIds.includes(activeArticle.id)}
-                    fontSize={state.fontSize}
-                    comfortableSpacing={state.comfortableSpacing}
-                    justifiedText={state.justifiedText}
-                    persianNumerals={state.persianNumerals}
-                    distractionFree={state.distractionFree}
-                    language={state.language}
-                    collections={state.collections}
-                    initialProgress={state.readingProgress[activeArticle.id] ?? 10}
-                    onBack={() => setActiveScreen(prevScreen === 'article' ? 'home' : prevScreen)}
-                    onToggleBookmark={toggleBookmark}
-                    onToggleOffline={toggleOffline}
-                    onUpdateProgress={updateProgress}
-                    onChangeFontSize={setFontSize}
-                    onToggleArticleInCollection={toggleArticleInCollection}
-                    onOpenArticle={openArticle}
-                  />
-                )}
-
-                {activeScreen === 'search' && (
-                  <SearchView
-                    recentSearches={state.recentSearches}
-                    persianNumerals={state.persianNumerals}
-                    language={state.language}
-                    onAddRecentSearch={addRecentSearch}
-                    onRemoveRecentSearch={removeRecentSearch}
-                    onClearRecentSearches={clearRecentSearches}
-                    onOpenArticle={openArticle}
-                  />
-                )}
-
-                {activeScreen === 'library' && (
-                  <LibraryView
-                    bookmarks={state.bookmarks}
-                    offlineIds={state.offlineIds}
-                    readingProgress={state.readingProgress}
-                    history={state.history}
-                    collections={state.collections}
-                    persianNumerals={state.persianNumerals}
-                    language={state.language}
-                    onOpenArticle={openArticle}
-                    onToggleBookmark={toggleBookmark}
-                    onToggleOffline={toggleOffline}
-                    onCreateCollection={createCollection}
-                    onDeleteCollection={deleteCollection}
-                    onClearHistory={clearHistory}
-                  />
-                )}
-
-                {activeScreen === 'settings' && (
-                  <SettingsView
-                    state={state}
-                    onBack={() => setActiveScreen(prevScreen === 'settings' ? 'home' : prevScreen)}
-                    onSetTheme={setThemeMode}
-                    onSetFontSize={setFontSize}
-                    onSetLanguage={setLanguage}
-                    onTogglePref={togglePref}
-                    onToggleNotification={toggleNotification}
-                    onClearOffline={clearOffline}
-                  />
-                )}
-              </PhoneFrame>
+              {mobileApp}
             </div>
           </div>
         )}
