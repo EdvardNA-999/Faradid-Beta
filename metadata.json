@@ -1,0 +1,6 @@
+{
+  "name": "FARADID — فرادید",
+  "description": "فرادید، دانشنامه دیجیتال گرم و آکادمیک فارسی؛ فراتر از سطح، عمیق‌تر از اطلاعات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
