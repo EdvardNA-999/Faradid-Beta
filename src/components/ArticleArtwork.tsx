@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Article, Category } from '../types';
+import { resolveAssetUrl } from '../utils/assets';
 import { CategoryMotif } from './CategoryMotifs';
 
 interface ArticleArtworkProps {
@@ -18,8 +19,13 @@ export const ArticleArtwork: React.FC<ArticleArtworkProps> = ({
   className = '',
 }) => {
   const [failed, setFailed] = useState(false);
+  const resolvedUrl = resolveAssetUrl(article.imageUrl);
 
-  const showFallback = !article.imageUrl || failed;
+  useEffect(() => {
+    setFailed(false);
+  }, [article.id, resolvedUrl]);
+
+  const showFallback = !resolvedUrl || failed;
 
   return (
     <div
@@ -42,7 +48,7 @@ export const ArticleArtwork: React.FC<ArticleArtworkProps> = ({
         </div>
       ) : (
         <img
-          src={article.imageUrl}
+          src={resolvedUrl}
           alt={article.imageAlt}
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}

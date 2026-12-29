@@ -1,0 +1,396 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "version": "1.9.0dd43274",
+    "sha256": "0dd432746f71d4c4285a5b6e40e5b22268a1ee452541414c2526ab27cf20b364",
+    "generatedAt": "2026-12-29T06:47:25.219Z",
+    "articleCount": 9,
+    "categoryCount": 8,
+    "totalSizeKb": 4293
+  },
+  "discoveryAtlasImage": "images/discovery-network-atlas.jpg",
+  "categories": [
+    {
+      "id": "digital-security",
+      "titleFa": "امنیت دیجیتال",
+      "titleEn": "Digital Security",
+      "summaryFa": "اصول دفاع آرام، گذرواژه‌ها و مدل‌های تهدید روزمره",
+      "summaryEn": "Everyday threat modeling, authentication & resilience",
+      "lightBg": "#E7EFE5",
+      "lightInk": "#29483D",
+      "lightAccent": "#6D9477",
+      "darkBg": "#232E26",
+      "darkInk": "#D5E3D3",
+      "darkAccent": "#82AC8D",
+      "articleCount": 1
+    },
+    {
+      "id": "privacy",
+      "titleFa": "حریم خصوصی",
+      "titleEn": "Privacy",
+      "summaryFa": "ردپای داده، ردیاب‌های وب و حق دیده‌نشدن",
+      "summaryEn": "Data footprints, trackers & digital autonomy",
+      "lightBg": "#F9EAE2",
+      "lightInk": "#6C3728",
+      "lightAccent": "#E99B83",
+      "darkBg": "#322622",
+      "darkInk": "#F0CFC4",
+      "darkAccent": "#DE9680",
+      "articleCount": 1
+    },
+    {
+      "id": "networking",
+      "titleFa": "شبکه و اینترنت",
+      "titleEn": "Networks & Web",
+      "summaryFa": "چگونه بسته‌های داده از میان اقیانوس‌ها سفر می‌کنند",
+      "summaryEn": "Routing, DNS, cables & how packets travel",
+      "lightBg": "#FAF2D8",
+      "lightInk": "#594A19",
+      "lightAccent": "#C9AF53",
+      "darkBg": "#2F2C20",
+      "darkInk": "#EFE1B2",
+      "darkAccent": "#D2BD74",
+      "articleCount": 1
+    },
+    {
+      "id": "vpn-proxy",
+      "titleFa": "VPN و پروکسی",
+      "titleEn": "VPN & Proxy",
+      "summaryFa": "شناخت دقیق تونل‌ها، پروتکل‌ها و محدودیت‌های واقعی",
+      "summaryEn": "Tunneling protocols, trade-offs & myths",
+      "lightBg": "#E2ECE2",
+      "lightInk": "#29483D",
+      "lightAccent": "#6D9477",
+      "darkBg": "#222D25",
+      "darkInk": "#CDE0CC",
+      "darkAccent": "#7FA989",
+      "articleCount": 2
+    },
+    {
+      "id": "cryptography",
+      "titleFa": "رمزنگاری",
+      "titleEn": "Cryptography",
+      "summaryFa": "ریاضیاتِ اعتماد در جهانی پر از پیام‌های بی‌شمار",
+      "summaryEn": "Mathematical foundations of digital trust",
+      "lightBg": "#F2ECE0",
+      "lightInk": "#29483D",
+      "lightAccent": "#B7A266",
+      "darkBg": "#2B2821",
+      "darkInk": "#E7DEC9",
+      "darkAccent": "#C7B57E",
+      "articleCount": 1
+    },
+    {
+      "id": "open-source",
+      "titleFa": "ابزارهای متن‌باز",
+      "titleEn": "Open Source",
+      "summaryFa": "فرهنگ هم‌آفرینی، نرم‌افزار آزاد و شفافیت کد",
+      "summaryEn": "Collaborative software, audits & licenses",
+      "lightBg": "#E4EDE4",
+      "lightInk": "#264338",
+      "lightAccent": "#588263",
+      "darkBg": "#212C24",
+      "darkInk": "#C8DEC8",
+      "darkAccent": "#75A180",
+      "articleCount": 1
+    },
+    {
+      "id": "ai",
+      "titleFa": "هوش مصنوعی",
+      "titleEn": "Artificial Intelligence",
+      "summaryFa": "مدل‌های زبانی، سوگیری داده و نسبت انسان با ماشین",
+      "summaryEn": "Language models, alignment & human craft",
+      "lightBg": "#F9E6DE",
+      "lightInk": "#643225",
+      "lightAccent": "#DF8B72",
+      "darkBg": "#312421",
+      "darkInk": "#F2CBC0",
+      "darkAccent": "#DF917B",
+      "articleCount": 1
+    },
+    {
+      "id": "internet-freedom",
+      "titleFa": "آزادی اینترنت",
+      "titleEn": "Internet Freedom",
+      "summaryFa": "حاکمیت شبکه، تاب‌آوری ارتباطات و حقوق دیجیتال",
+      "summaryEn": "Access, resilience & civic digital rights",
+      "lightBg": "#F6E7D8",
+      "lightInk": "#5F3B27",
+      "lightAccent": "#D99672",
+      "darkBg": "#302721",
+      "darkInk": "#F0D5C2",
+      "darkAccent": "#D79E7F",
+      "articleCount": 1
+    }
+  ],
+  "suggestedTopics": [
+    "رمزنگاری سرتاسری",
+    "فراداده",
+    "WireGuard",
+    "هوش مصنوعی",
+    "کلید عمومی",
+    "متن‌باز",
+    "DNS",
+    "آزادی اینترنت",
+    "فیلترشکن مخرب"
+  ],
+  "initialCollections": [
+    {
+      "id": "col-basics",
+      "name": "آغاز سفر دیجیتال",
+      "description": "مقاله‌های خواندنی برای ساختن پایه‌ای آرام و محکم",
+      "articleIds": [
+        "e2ee-calm-guide",
+        "packet-atlas"
+      ],
+      "createdAt": "۱۲ آذر ۱۴۰۵"
+    },
+    {
+      "id": "col-weekend",
+      "name": "مطالعه آخر هفته",
+      "description": "یادداشت‌های عمیق‌تر برای یک بعدازظهر خلوت",
+      "articleIds": [
+        "asymmetric-math",
+        "ai-quiet-literacy"
+      ],
+      "createdAt": "۲۰ آذر ۱۴۰۵"
+    }
+  ],
+  "articlesMeta": [
+    {
+      "id": "e2ee-calm-guide",
+      "title": "رمزنگاری سرتاسری چیست و چرا برای گفتگوهای روزمره مهم است؟",
+      "subtitle": "نگاهی ساده اما دقیق به این‌که چگونه پیام‌های ما در میان راه خوانده نمی‌شوند — و چه چیزهایی همچنان در حاشیه دیده می‌شوند.",
+      "categoryId": "privacy",
+      "author": "دکتر نیما فرهادی",
+      "authorRole": "پژوهشگر حریم خصوصی",
+      "difficulty": "beginner",
+      "readTimeMin": 7,
+      "publishedDate": "۱۴ آذر ۱۴۰۵",
+      "updatedDate": "۲۸ آذر ۱۴۰۵",
+      "imageUrl": "images/hero-digital-privacy.jpg",
+      "imageAlt": "تصویرسازی ریزوگراف درباره حریم خصوصی و لایه‌های آرام رمزنگاری",
+      "isFeatured": true,
+      "isEditorPick": true,
+      "tags": [
+        "حریم خصوصی",
+        "E2EE",
+        "پیام‌رسان‌ها",
+        "فراداده"
+      ],
+      "relatedIds": [
+        "asymmetric-math",
+        "vpn-honest-map",
+        "zero-trust-everyday"
+      ],
+      "sizeKb": 809
+    },
+    {
+      "id": "ai-quiet-literacy",
+      "title": "سواد هوش مصنوعی: فراتر از شگفتی و هراس",
+      "subtitle": "مدل‌های زبانی دقیقاً چگونه متن می‌سازند و کجاها باید قضاوت انسانی را در مرکز نگه داریم؟",
+      "categoryId": "ai",
+      "author": "امید شریعتی",
+      "authorRole": "پژوهشگر علوم شناختی و AI",
+      "difficulty": "beginner",
+      "readTimeMin": 6,
+      "publishedDate": "۲ آذر ۱۴۰۵",
+      "updatedDate": "۱۸ آذر ۱۴۰۵",
+      "imageUrl": "images/article-ai-ethics.jpg",
+      "imageAlt": "تصویرسازی ریزوگراف درباره هم‌زیستی فکر انسانی و هوش مصنوعی",
+      "isEditorPick": true,
+      "isRecent": true,
+      "tags": [
+        "هوش مصنوعی",
+        "LLM",
+        "سواد دیجیتال",
+        "اخلاق"
+      ],
+      "relatedIds": [
+        "open-source-commons",
+        "e2ee-calm-guide"
+      ],
+      "sizeKb": 640
+    },
+    {
+      "id": "asymmetric-math",
+      "title": "معمای کلید عمومی: چگونه دو غریبه بی‌دردسر راز مشترک می‌سازند؟",
+      "subtitle": "از قفل‌های باز و ساعت‌های هم‌نهشتی تا پایه ریاضی TLS 1.3 که هر روز بی‌صدا وب را سرپا نگه می‌دارد.",
+      "categoryId": "cryptography",
+      "author": "سارا بهرامی",
+      "authorRole": "مدرس ریاضیات کاربردی",
+      "difficulty": "intermediate",
+      "readTimeMin": 9,
+      "publishedDate": "۶ آذر ۱۴۰۵",
+      "updatedDate": "۲۰ آذر ۱۴۰۵",
+      "imageUrl": "images/article-cryptography.jpg",
+      "imageAlt": "تصویرسازی ریزوگراف هندسی درباره کلید عمومی و ریاضیات رمزنگاری",
+      "imageScale": true,
+      "isEditorPick": true,
+      "isRecent": true,
+      "tags": [
+        "رمزنگاری",
+        "RSA",
+        "TLS 1.3",
+        "کلید عمومی"
+      ],
+      "relatedIds": [
+        "e2ee-calm-guide",
+        "packet-atlas"
+      ],
+      "sizeKb": 740
+    },
+    {
+      "id": "fake-vpn-red-flags",
+      "title": "نشانه‌های VPN و فیلترشکن‌های سودجو و ناامن چیست؟",
+      "subtitle": "راهنمایی روشن و غیرهیجانی برای شناخت اپلیکیشن‌هایی که به‌جای محافظت از ارتباط، داده‌ها یا امنیت گوشی شما را به خطر می‌اندازند.",
+      "categoryId": "vpn-proxy",
+      "author": "تحریریه فرادید",
+      "authorRole": "گروه آگاهی‌رسانی دیجیتال",
+      "difficulty": "beginner",
+      "readTimeMin": 6,
+      "publishedDate": "۶ دی ۱۴۰۵",
+      "updatedDate": "۶ دی ۱۴۰۵",
+      "imageAlt": "طرح هندسی تشخیص تونل امن و نشانه‌های هشدار در ابزارهای VPN",
+      "isRecent": true,
+      "tags": [
+        "VPN",
+        "فیلترشکن مخرب",
+        "امنیت موبایل",
+        "کلاهبرداری دیجیتال"
+      ],
+      "relatedIds": [
+        "vpn-honest-map",
+        "e2ee-calm-guide",
+        "zero-trust-everyday"
+      ],
+      "sizeKb": 5
+    },
+    {
+      "id": "internet-freedom-resilience",
+      "title": "تاب‌آوری ارتباطات: معماری شبکه‌ای که برای بازماندن ساخته شد",
+      "subtitle": "از فلسفه غیرمتمرکز طراحی اولیه وب تا ابزارهای ارتباطی پایدار در شرایط محدودیت.",
+      "categoryId": "internet-freedom",
+      "author": "فرهاد نادری",
+      "authorRole": "تحلیلگر حقوق دیجیتال",
+      "difficulty": "intermediate",
+      "readTimeMin": 8,
+      "publishedDate": "۱۹ آبان ۱۴۰۵",
+      "updatedDate": "۵ آذر ۱۴۰۵",
+      "imageUrl": "images/article-internet-freedom.jpg",
+      "imageAlt": "تصویرسازی ریزوگراف طاق آفتابی و دو پرنده کاغذی نماد آزادی اینترنت",
+      "isRecent": true,
+      "tags": [
+        "آزادی اینترنت",
+        "حقوق دیجیتال",
+        "عدم تمرکز",
+        "دسترسی"
+      ],
+      "relatedIds": [
+        "vpn-honest-map",
+        "packet-atlas"
+      ],
+      "sizeKb": 800
+    },
+    {
+      "id": "open-source-commons",
+      "title": "چرا نرم‌افزار متن‌باز شبیه یک کتابخانه همگانی است؟",
+      "subtitle": "درک اقتصاد، امنیت و فرهنگ همکاری جمعی در ابزارهایی که ستون فقرات وب امروز را ساخته‌اند.",
+      "categoryId": "open-source",
+      "author": "مهسا رحیمی",
+      "authorRole": "مهندس نرم‌افزار آزاد",
+      "difficulty": "beginner",
+      "readTimeMin": 5,
+      "publishedDate": "۲۵ آبان ۱۴۰۵",
+      "updatedDate": "۱۰ آذر ۱۴۰۵",
+      "imageUrl": "images/article-open-source.jpg",
+      "imageAlt": "تصویرسازی ایزومتریک ریزوگراف درباره همکاری متن‌باز",
+      "isRecent": true,
+      "tags": [
+        "Open Source",
+        "هم‌آفرینی",
+        "لینوکس",
+        "شفافیت"
+      ],
+      "relatedIds": [
+        "internet-freedom-resilience",
+        "zero-trust-everyday"
+      ],
+      "sizeKb": 624
+    },
+    {
+      "id": "packet-atlas",
+      "title": "اطلس یک کلیک: پیام شما در ۰.۲ ثانیه چه سفری می‌کند؟",
+      "subtitle": "راهنمای مصور مسیریابی، سرورهای DNS و کابل‌های زیردریایی که دنیای دیجیتال را به هم می‌دوزند.",
+      "categoryId": "networking",
+      "author": "پویا کیانی",
+      "authorRole": "معمار شبکه",
+      "difficulty": "beginner",
+      "readTimeMin": 6,
+      "publishedDate": "۱۲ آبان ۱۴۰۵",
+      "updatedDate": "۱ آذر ۱۴۰۵",
+      "imageUrl": "images/discovery-network-atlas.jpg",
+      "imageAlt": "نقشه ریزوگراف انتزاعی از مسیرهای شبکه و پل‌های ارتباطی جهانی",
+      "tags": [
+        "شبکه",
+        "DNS",
+        "TCP/IP",
+        "BGP"
+      ],
+      "relatedIds": [
+        "vpn-honest-map",
+        "asymmetric-math"
+      ],
+      "sizeKb": 671
+    },
+    {
+      "id": "vpn-honest-map",
+      "title": "VPN و پروکسی بدون اغراق: دقیقاً چه می‌کنند و چه نمی‌کنند؟",
+      "subtitle": "بازخوانی آرام تفاوت WireGuard، تونل‌های رمزگذاری‌شده و خطاهای رایج درباره ناشناس‌بودن آنلاین.",
+      "categoryId": "vpn-proxy",
+      "author": "رضا مسعودی",
+      "authorRole": "پژوهشگر پروتکل‌های ارتباطی",
+      "difficulty": "intermediate",
+      "readTimeMin": 7,
+      "publishedDate": "۴ آبان ۱۴۰۵",
+      "updatedDate": "۱۶ آبان ۱۴۰۵",
+      "imageAlt": "طرح هندسی تونل رمزگذاری‌شده VPN و پروکسی",
+      "tags": [
+        "VPN",
+        "Proxy",
+        "WireGuard",
+        "حریم خصوصی"
+      ],
+      "relatedIds": [
+        "e2ee-calm-guide",
+        "internet-freedom-resilience",
+        "fake-vpn-red-flags"
+      ],
+      "sizeKb": 2
+    },
+    {
+      "id": "zero-trust-everyday",
+      "title": "مدل اعتماد صفر به زبان ساده برای کاربران خانگی",
+      "subtitle": "چگونه با چند عادت آرام — بدون وسواس امنیتی — آسیب‌پذیری دستگاه‌های روزمره را به حداقل برسانیم.",
+      "categoryId": "digital-security",
+      "author": "آرش ناصری",
+      "authorRole": "متخصص امنیت کاربردی",
+      "difficulty": "advanced",
+      "readTimeMin": 8,
+      "publishedDate": "۲۹ مهر ۱۴۰۵",
+      "updatedDate": "۱۱ آبان ۱۴۰۵",
+      "imageAlt": "طرح هندسی لایه‌های امنیتی اعتماد صفر",
+      "tags": [
+        "Zero Trust",
+        "امنیت دیجیتال",
+        "MFA",
+        "به‌روزرسانی"
+      ],
+      "relatedIds": [
+        "e2ee-calm-guide",
+        "open-source-commons"
+      ],
+      "sizeKb": 2
+    }
+  ]
+}

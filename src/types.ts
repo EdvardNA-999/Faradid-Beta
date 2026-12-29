@@ -124,6 +124,16 @@ export interface UserCollection {
   createdAt: string;
 }
 
+export interface ContentManifest {
+  schemaVersion: number;
+  version: string;
+  sha256: string;
+  generatedAt: string;
+  articleCount: number;
+  categoryCount: number;
+  totalSizeKb: number;
+}
+
 export interface ReadingHistoryItem {
   articleId: string;
   timestamp: string;
