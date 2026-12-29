@@ -130,7 +130,7 @@ function renderCallbackPage({ status, content, provider, expectedOrigin, clearCo
   if (clearCookie) {
     headers.append(
       'Set-Cookie',
-      `${STATE_COOKIE}=; Path=/callback; HttpOnly; Secure; SameSite=Lax; Max-Age=0`
+      `${STATE_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`
     );
   }
 
@@ -225,7 +225,7 @@ function handleAuth(request, url, env) {
   });
   headers.append(
     'Set-Cookie',
-    `${STATE_COOKIE}=${state}; Path=/callback; HttpOnly; Secure; SameSite=Lax; Max-Age=${STATE_MAX_AGE_SECONDS}`
+    `${STATE_COOKIE}=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${STATE_MAX_AGE_SECONDS}`
   );
   baseSecurityHeaders(headers);
 
