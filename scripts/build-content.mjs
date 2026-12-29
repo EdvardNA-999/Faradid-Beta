@@ -44,8 +44,74 @@ const VALID_DIAGRAM_IDS = new Set([
   'llm-tokens',
 ]);
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ALLOWED_IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+const MAX_IMAGE_BYTES = 1536 * 1024; // 1.5 MB hard cap for bundled offline assets
+const WARN_IMAGE_BYTES = 500 * 1024; // soft recommendation toward WebP (< 300 KB ideal)
+const SAFE_IMAGE_FILENAME_REGEX = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
+
+// Security checks: reject raw HTML elements, HTML comments, and dangerous URI schemes
+const RAW_HTML_TAG_REGEX = /<!--|<!DOCTYPE|<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s+[^<>]*)?\/?>/;
+const DANGEROUS_SCHEME_REGEX = /\b(?:javascript|vbscript|data|file)\s*:/i;
+const MARKDOWN_LINK_REGEX = /!?\[[^\]]*\]\(\s*([^)\s]+)(?:\s+"[^"]*")?\s*\)/g;
+const EVENT_HANDLER_REGEX = /\bon[a-z]+\s*=/i;
 
 const errors = [];
+const warnings = [];
+
+function addWarning(file, field, message) {
+  warnings.push(`• [${file}] (${field}): ${message}`);
+}
+
+function validateSafeText(text, fileLabel, fieldName, { checkLinks = true } = {}) {
+  if (typeof text !== 'string' || !text) return;
+  if (RAW_HTML_TAG_REGEX.test(text)) {
+    addError(
+      fileLabel,
+      fieldName,
+      'Raw HTML tags and comments are not allowed in article content for security reasons.'
+    );
+  }
+  if (EVENT_HANDLER_REGEX.test(text) && /<|on(?:click|load|error|mouseover|focus)\s*=/i.test(text)) {
+    addError(
+      fileLabel,
+      fieldName,
+      'Inline HTML event handlers (e.g. onclick=, onerror=) are not allowed.'
+    );
+  }
+  if (checkLinks) {
+    if (DANGEROUS_SCHEME_REGEX.test(text)) {
+      addError(
+        fileLabel,
+        fieldName,
+        'Dangerous URI scheme detected (javascript:, data:, vbscript:, or file: is forbidden).'
+      );
+    }
+    let match;
+    MARKDOWN_LINK_REGEX.lastIndex = 0;
+    while ((match = MARKDOWN_LINK_REGEX.exec(text)) !== null) {
+      const target = match[1].trim();
+      const lower = target.toLowerCase();
+      if (
+        lower.startsWith('javascript:') ||
+        lower.startsWith('data:') ||
+        lower.startsWith('vbscript:') ||
+        lower.startsWith('file:')
+      ) {
+        addError(
+          fileLabel,
+          fieldName,
+          `Disallowed link/image scheme in "${target}". Use https:// or local images/<file>.`
+        );
+      } else if (lower.startsWith('http://')) {
+        addError(
+          fileLabel,
+          fieldName,
+          `Insecure http:// link "${target}" is not allowed. Use https://.`
+        );
+      }
+    }
+  }
+}
 
 function addError(file, field, message) {
   errors.push(`• [${file}] (${field}): ${message}`);
@@ -432,26 +498,87 @@ function validateAndResolveLocalImage(imagePath, fileLabel, fieldName) {
     return { url: undefined, bytes: 0 };
   }
 
-  // Allow HTTPS URLs for future Phase 2 remote assets
-  if (imagePath.startsWith('https://')) {
-    return { url: imagePath, bytes: 0 };
-  }
-
-  if (imagePath.startsWith('/src/') || imagePath.startsWith('src/')) {
+  const trimmed = imagePath.trim();
+  if (DANGEROUS_SCHEME_REGEX.test(trimmed)) {
     addError(
       fileLabel,
       fieldName,
-      `Do not reference "${imagePath}" inside src/. Place images under public/images/ and use "images/<name>.jpg".`
+      `Dangerous URI scheme in image path "${trimmed}".`
     );
     return { url: undefined, bytes: 0 };
   }
 
-  const normalized = imagePath.replace(/^\.?\//, '');
-  if (normalized.includes('..') || !normalized.startsWith('images/')) {
+  if (trimmed.startsWith('http://')) {
     addError(
       fileLabel,
       fieldName,
-      `Invalid image path "${imagePath}". Expected "images/<filename>" inside public/images/.`
+      `Insecure http:// image URL "${trimmed}" is not allowed. Use https:// or local images/<filename>.`
+    );
+    return { url: undefined, bytes: 0 };
+  }
+
+  // Allow HTTPS URLs for future Phase 2 remote assets (still block .svg remote images)
+  if (trimmed.startsWith('https://')) {
+    try {
+      const parsed = new URL(trimmed);
+      if (path.extname(parsed.pathname).toLowerCase() === '.svg') {
+        addError(fileLabel, fieldName, 'SVG images are not allowed for security reasons. Use WebP, JPEG, or PNG.');
+        return { url: undefined, bytes: 0 };
+      }
+    } catch {
+      addError(fileLabel, fieldName, `Invalid image URL "${trimmed}".`);
+      return { url: undefined, bytes: 0 };
+    }
+    return { url: trimmed, bytes: 0 };
+  }
+
+  if (trimmed.startsWith('/src/') || trimmed.startsWith('src/')) {
+    addError(
+      fileLabel,
+      fieldName,
+      `Do not reference "${trimmed}" inside src/. Place images under public/images/ and use "images/<name>.webp".`
+    );
+    return { url: undefined, bytes: 0 };
+  }
+
+  const normalized = trimmed.replace(/^\.?\//, '');
+  if (
+    normalized.includes('..') ||
+    normalized.includes('\\') ||
+    !normalized.startsWith('images/')
+  ) {
+    addError(
+      fileLabel,
+      fieldName,
+      `Invalid image path "${trimmed}". Expected "images/<filename>" inside public/images/.`
+    );
+    return { url: undefined, bytes: 0 };
+  }
+
+  const relName = normalized.slice('images/'.length);
+  if (!relName || relName.includes('/') || !SAFE_IMAGE_FILENAME_REGEX.test(relName)) {
+    addError(
+      fileLabel,
+      fieldName,
+      `Invalid image filename "${relName}". Use a simple filename directly inside public/images/ (letters, digits, dot, hyphen, underscore).`
+    );
+    return { url: undefined, bytes: 0 };
+  }
+
+  const ext = path.extname(relName).toLowerCase();
+  if (ext === '.svg') {
+    addError(
+      fileLabel,
+      fieldName,
+      `SVG file "${normalized}" is rejected for security reasons (unsanitized SVG can contain scripts). Use WebP, JPG, or PNG.`
+    );
+    return { url: undefined, bytes: 0 };
+  }
+  if (!ALLOWED_IMAGE_EXTENSIONS.has(ext)) {
+    addError(
+      fileLabel,
+      fieldName,
+      `Unsupported image format "${ext}" for "${normalized}". Allowed: ${[...ALLOWED_IMAGE_EXTENSIONS].join(', ')}.`
     );
     return { url: undefined, bytes: 0 };
   }
@@ -466,7 +593,58 @@ function validateAndResolveLocalImage(imagePath, fileLabel, fieldName) {
     return { url: undefined, bytes: 0 };
   }
 
-  return { url: normalized, bytes: fs.statSync(fullPath).size };
+  const size = fs.statSync(fullPath).size;
+  if (size > MAX_IMAGE_BYTES) {
+    addError(
+      fileLabel,
+      fieldName,
+      `Image "public/${normalized}" is ${Math.ceil(size / 1024)} KB, exceeding the ${Math.ceil(MAX_IMAGE_BYTES / 1024)} KB limit. Compress or convert to WebP.`
+    );
+    return { url: undefined, bytes: 0 };
+  }
+  if (size > WARN_IMAGE_BYTES) {
+    addWarning(
+      fileLabel,
+      fieldName,
+      `Image "public/${normalized}" is ${Math.ceil(size / 1024)} KB; WebP under 300 KB is recommended for APK size.`
+    );
+  }
+
+  return { url: normalized, bytes: size };
+}
+
+function validatePublicImagesDirectory() {
+  const imagesDir = path.join(PUBLIC_DIR, 'images');
+  if (!fs.existsSync(imagesDir)) return;
+  const entries = fs.readdirSync(imagesDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const fileLabel = `public/images/${entry.name}`;
+    if (entry.isDirectory()) {
+      addWarning(fileLabel, 'media', 'Unexpected subdirectory inside public/images/. Keep uploaded images flat.');
+      continue;
+    }
+    const ext = path.extname(entry.name).toLowerCase();
+    if (ext === '.svg') {
+      addError(fileLabel, 'media', 'SVG files are not allowed in public/images/ unless sanitized and approved outside this pipeline.');
+      continue;
+    }
+    if (!ALLOWED_IMAGE_EXTENSIONS.has(ext)) {
+      addError(
+        fileLabel,
+        'media',
+        `Disallowed file format "${ext}" in public/images/. Allowed: ${[...ALLOWED_IMAGE_EXTENSIONS].join(', ')}.`
+      );
+      continue;
+    }
+    const size = fs.statSync(path.join(imagesDir, entry.name)).size;
+    if (size > MAX_IMAGE_BYTES) {
+      addError(
+        fileLabel,
+        'media',
+        `File is ${Math.ceil(size / 1024)} KB, exceeding the ${Math.ceil(MAX_IMAGE_BYTES / 1024)} KB cap.`
+      );
+    }
+  }
 }
 
 function readJson(filePath) {
@@ -511,6 +689,8 @@ function main() {
     'discoveryAtlasImage'
   );
 
+  validatePublicImagesDirectory();
+
   const mdFiles = fs
     .readdirSync(ARTICLES_DIR)
     .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
@@ -545,6 +725,27 @@ function main() {
 
     const fm = parseFrontmatter(fmText, fileLabel);
     const blocks = parseBody(bodyText, fileLabel, bodyStartLine);
+
+    // Security scan across body and frontmatter text fields
+    validateSafeText(bodyText, fileLabel, 'body');
+    for (const [k, v] of Object.entries(fm)) {
+      if (k === 'image') continue; // validated strictly by validateAndResolveLocalImage
+      if (typeof v === 'string') {
+        validateSafeText(v, fileLabel, k);
+      } else if (Array.isArray(v)) {
+        v.forEach((item, idx) => {
+          if (typeof item === 'string') {
+            validateSafeText(item, fileLabel, `${k}[${idx}]`);
+          } else if (item && typeof item === 'object') {
+            for (const [subK, subV] of Object.entries(item)) {
+              if (typeof subV === 'string') {
+                validateSafeText(subV, fileLabel, `${k}[${idx}].${subK}`);
+              }
+            }
+          }
+        });
+      }
+    }
 
     const requiredStrings = [
       'id',
@@ -708,6 +909,14 @@ function main() {
         );
       }
     }
+  }
+
+  if (warnings.length > 0) {
+    console.warn('\nFARADID content warnings:\n');
+    for (const warn of warnings) {
+      console.warn(warn);
+    }
+    console.warn('');
   }
 
   if (errors.length > 0) {

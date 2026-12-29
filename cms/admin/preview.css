@@ -1,0 +1,187 @@
+/* Self-hosted RTL editorial preview stylesheet matching FARADID's warm cream aesthetic. */
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/vazirmatn-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/vazirmatn-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/vazirmatn-arabic-500-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/vazirmatn-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/vazirmatn-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122;
+}
+
+html,
+body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  background: #faf6ed;
+  color: #1f2421;
+  line-height: 1.9;
+  font-size: 15px;
+  padding: 1.25rem;
+}
+
+h1, h2, h3 {
+  color: #29483d;
+  line-height: 1.45;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+}
+
+p {
+  margin: 0.85em 0;
+  unicode-bidi: plaintext;
+}
+
+ul, ol {
+  padding-inline-start: 1.4rem;
+}
+
+code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Noto Sans Mono', monospace;
+  background: #efe8d8;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+.faradid-block {
+  margin: 1.1rem 0;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  unicode-bidi: plaintext;
+}
+
+.faradid-definition {
+  background: #e7efe5;
+  border-right: 4px solid #29483d;
+}
+
+.faradid-definition-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+  color: #29483d;
+}
+
+.faradid-term-en {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 0.85em;
+  font-weight: 500;
+  color: #486458;
+}
+
+.faradid-note {
+  background: #faf2d8;
+  border-right: 4px solid #c9af53;
+}
+
+.faradid-note-label {
+  font-size: 0.85em;
+  font-weight: 700;
+  color: #594a19;
+  margin-bottom: 0.25rem;
+}
+
+.faradid-quote {
+  background: #f9eae2;
+  border-right: 4px solid #c4745c;
+  font-style: normal;
+}
+
+.faradid-quote footer {
+  margin-top: 0.45rem;
+  font-size: 0.85em;
+  color: #6c3728;
+  font-weight: 600;
+}
+
+.faradid-diagram {
+  background: #f2ece0;
+  border: 1px dashed #6d9477;
+  text-align: center;
+}
+
+.faradid-diagram-badge {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: #29483d;
+  background: #e2ece2;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+}
+
+.faradid-preview-article {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.faradid-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85em;
+  color: #556159;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #dfd7c5;
+  margin-bottom: 1rem;
+}
+
+.faradid-preview-subtitle {
+  font-size: 1.05em;
+  color: #46514b;
+  margin-top: 0.25rem;
+}
+
+.faradid-preview-image {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0.75rem 0;
+}

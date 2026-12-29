@@ -1,0 +1,10 @@
+# FARADID CODEOWNERS
+# Protect editorial infrastructure, CI gates, build scripts, and coupled schema files.
+# Require owner approval before any pull request touching these paths can merge to main.
+
+/cms/                    @EdvardNA-999
+/.github/                @EdvardNA-999
+/scripts/                @EdvardNA-999
+/wrangler.jsonc          @EdvardNA-999
+/content/categories.json @EdvardNA-999
+/content/topics.json     @EdvardNA-999

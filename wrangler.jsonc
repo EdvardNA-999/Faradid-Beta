@@ -1,0 +1,39 @@
+{
+  // FARADID single Cloudflare Worker serving:
+  //   - /auth and /callback (GitHub OAuth via cms/worker/index.js)
+  //   - All other paths from ./cms/admin (self-hosted Sveltia CMS ONLY)
+  //
+  // IMPORTANT: assets.directory points ONLY to ./cms/admin — never the repo root.
+  "name": "faradid-cms",
+  "main": "cms/worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./cms/admin",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Replace with your real workers.dev hostname or custom CMS domain.
+  // Multiple exact hostnames can be comma-separated (no wildcards).
+  "vars": {
+    "ALLOWED_DOMAINS": "faradid-cms.YOUR-SUBDOMAIN.workers.dev"
+  },
+  // Optional: uncomment once you attach a custom domain in Cloudflare.
+  // "routes": [
+  //   {
+  //     "pattern": "cms.YOUR-DOMAIN.org",
+  //     "custom_domain": true
+  //   }
+  // ],
+  //
+  // DO NOT put secrets in this file. Run these once via Wrangler CLI:
+  //   npx wrangler secret put GITHUB_CLIENT_ID
+  //   npx wrangler secret put GITHUB_CLIENT_SECRET
+  //
+  // Optional for GitHub App (leave unset to use default "repo" for classic OAuth App):
+  //   npx wrangler secret put GITHUB_OAUTH_SCOPE
+  "observability": {
+    "enabled": false
+  }
+}

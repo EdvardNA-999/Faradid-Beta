@@ -1,0 +1,54 @@
+{
+  "package": "@sveltia/cms",
+  "version": "5.26.2",
+  "license": "MIT",
+  "upstreamFile": "dist/sveltia-cms.js",
+  "upstreamSha256": "6151280da7f3e04d600186eb174d41be8f306e884238433786eeef146889df50",
+  "selfHostedFile": "cms/admin/vendor/sveltia-cms.js",
+  "selfHostedSha256": "b3b0baf3d6a243fccbc682ea0ce0bc814723951d8521c4e047562bb0f2770b24",
+  "bundledLocales": [
+    "fa",
+    "en-US"
+  ],
+  "localizationPatches": [
+    {
+      "from": "https://unpkg.com/@sveltia/cms@5.26.2/locales",
+      "to": "./vendor/locales"
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/fontsource/fonts/source-sans-3:vf@6.0.1/latin-wght-normal.woff2",
+      "to": "./fonts/source-sans-3-latin-wght-normal.woff2"
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/fontsource/fonts/source-sans-3:vf@6.0.1/latin-wght-italic.woff2",
+      "to": "./fonts/source-sans-3-latin-wght-italic.woff2"
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-mono@6.0.1/latin-400-normal.woff2",
+      "to": "./fonts/noto-sans-mono-latin-400-normal.woff2"
+    },
+    {
+      "from": "https://cdn.jsdelivr.net/fontsource/fonts/material-symbols-outlined:vf@5.3.13/latin-wght-normal.woff2",
+      "to": "./fonts/material-symbols-outlined-icons-wght-normal.woff2"
+    },
+    {
+      "from": "unpkg dynamic chunk fallback",
+      "to": "local vendor/chunks only"
+    }
+  ],
+  "fonts": [
+    "vazirmatn-arabic-400-normal.woff2",
+    "vazirmatn-arabic-500-normal.woff2",
+    "vazirmatn-arabic-600-normal.woff2",
+    "vazirmatn-arabic-700-normal.woff2",
+    "vazirmatn-latin-400-normal.woff2",
+    "vazirmatn-latin-500-normal.woff2",
+    "vazirmatn-latin-600-normal.woff2",
+    "vazirmatn-latin-700-normal.woff2",
+    "source-sans-3-latin-wght-normal.woff2",
+    "source-sans-3-latin-wght-italic.woff2",
+    "noto-sans-mono-latin-400-normal.woff2",
+    "material-symbols-outlined-icons-wght-normal.woff2"
+  ],
+  "generatedNote": "Patched solely to replace external unpkg/jsdelivr URLs with self-hosted local paths under strict CSP."
+}

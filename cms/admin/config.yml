@@ -1,0 +1,249 @@
+# FARADID (فرادید) — Sveltia CMS Configuration (v5.26.2, self-hosted)
+# Matches scripts/build-content.mjs schema verbatim. Do not alter field names
+# without updating scripts/build-content.mjs and src/types.ts.
+
+backend:
+  name: github
+  repo: EdvardNA-999/Faradid-Beta
+  branch: main
+  # Replace YOUR-SUBDOMAIN or use your custom CMS domain (e.g. https://cms.example.org).
+  # Must point to the SAME single Cloudflare Worker serving this admin page.
+  base_url: https://faradid-cms.YOUR-SUBDOMAIN.workers.dev
+  auth_endpoint: auth
+  # Editorial preview link target (optional; replace with your web deployment URL if any)
+  # site_domain: cms.example.org
+
+# Pull-request based editorial review workflow:
+# Drafts live in cms/* branches + open PRs until owner approves and CI passes.
+publish_mode: editorial_workflow
+
+# Keep frontmatter diffs minimal by omitting empty optional fields on save.
+output:
+  omit_empty_optional_fields: true
+
+# Persian UI (bundled locally at ./vendor/locales/fa.json; zero CDN requests).
+locale: fa
+
+# Uploaded images live inside public/images/ and are stored in frontmatter as images/<filename>.
+media_folder: "public/images"
+public_folder: "images"
+
+# Restrict uploads in the CMS UI to safe raster formats and a 1.5 MB ceiling
+# (mirrors the hard enforcement in scripts/build-content.mjs).
+media_libraries:
+  default:
+    config:
+      max_file_size: 1572864
+      slugify_filename: true
+
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: "articles"
+    label: "مقاله‌ها (Articles)"
+    label_singular: "مقاله"
+    description: "مقاله‌های دانشنامهٔ فرادید در پوشهٔ content/articles/. پس از ذخیره، پیش‌نویس به‌صورت Pull Request برای بازبینی مالک و بررسی خودکار ثبت می‌شود."
+    folder: "content/articles"
+    create: true
+    delete: true
+    extension: "md"
+    format: "yaml-frontmatter"
+    identifier_field: "id"
+    slug: "{{id}}"
+    summary: "{{title}} — ({{categoryId}})"
+    sortable_fields:
+      - "updatedDate"
+      - "publishedDate"
+      - "title"
+      - "categoryId"
+    view_filters:
+      - label: "ویژه (Featured)"
+        field: "isFeatured"
+        pattern: true
+      - label: "انتخاب تحریریه (Editor Pick)"
+        field: "isEditorPick"
+        pattern: true
+      - label: "تازه (Recent)"
+        field: "isRecent"
+        pattern: true
+    fields:
+      - label: "شناسهٔ یکتا / نام فایل (id)"
+        name: "id"
+        widget: "string"
+        required: true
+        pattern:
+          - "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          - "فقط حروف کوچک انگلیسی، عدد و خط تیره (-) مجاز است. مثال: fake-vpn-red-flags"
+        hint: "نام فایل دقیقاً برابر <id>.md خواهد بود. پس از انتشار مقاله آن را تغییر ندهید تا پیوندهای داخلی نشکنند."
+
+      - label: "عنوان مقاله (title)"
+        name: "title"
+        widget: "string"
+        required: true
+
+      - label: "زیرعنوان / چکیدهٔ کوتاه (subtitle)"
+        name: "subtitle"
+        widget: "text"
+        required: true
+
+      - label: "دسته‌بندی (categoryId)"
+        name: "categoryId"
+        widget: "select"
+        required: true
+        options:
+          - { label: "امنیت دیجیتال (digital-security)", value: "digital-security" }
+          - { label: "حریم خصوصی (privacy)", value: "privacy" }
+          - { label: "شبکه و اینترنت (networking)", value: "networking" }
+          - { label: "VPN و پروکسی (vpn-proxy)", value: "vpn-proxy" }
+          - { label: "رمزنگاری (cryptography)", value: "cryptography" }
+          - { label: "ابزارهای متن‌باز (open-source)", value: "open-source" }
+          - { label: "هوش مصنوعی (ai)", value: "ai" }
+          - { label: "آزادی اینترنت (internet-freedom)", value: "internet-freedom" }
+
+      - label: "نویسنده (author)"
+        name: "author"
+        widget: "string"
+        required: true
+        default: "تحریریهٔ فرادید"
+
+      - label: "نقش یا تخصص نویسنده (authorRole)"
+        name: "authorRole"
+        widget: "string"
+        required: true
+        default: "گروه پژوهش فرادید"
+
+      - label: "سطح مقاله (difficulty)"
+        name: "difficulty"
+        widget: "select"
+        required: true
+        default: "beginner"
+        options:
+          - { label: "آشنایی / مقدماتی (beginner)", value: "beginner" }
+          - { label: "میانی (intermediate)", value: "intermediate" }
+          - { label: "عمیق / پیشرفته (advanced)", value: "advanced" }
+
+      - label: "زمان مطالعه به دقیقه (readTimeMin)"
+        name: "readTimeMin"
+        widget: "number"
+        value_type: "int"
+        min: 1
+        max: 120
+        step: 1
+        required: true
+        default: 5
+
+      - label: "تاریخ انتشار شمسی (publishedDate)"
+        name: "publishedDate"
+        widget: "string"
+        required: true
+        hint: "به فارسی و با ارقام فارسی بنویسید. مثال: ۲۸ آذر ۱۴۰۵"
+
+      - label: "تاریخ آخرین به‌روزرسانی (updatedDate)"
+        name: "updatedDate"
+        widget: "string"
+        required: true
+        hint: "به فارسی و با ارقام فارسی بنویسید. مثال: ۲۹ آذر ۱۴۰۵"
+
+      - label: "تصویر کاور (image)"
+        name: "image"
+        widget: "image"
+        required: false
+        allow_multiple: false
+        choose_url: false
+        accept: "image/jpeg,image/png,image/webp"
+        hint: "اختیاری. قالب WebP (کمتر از ۳۰۰ کیلوبایت) پیشنهاد می‌شود؛ سقف مجاز ۱٫۵ مگابایت. فایل SVG مجاز نیست."
+
+      - label: "متن جایگزین تصویر (imageAlt)"
+        name: "imageAlt"
+        widget: "string"
+        required: true
+        hint: "توضیح کوتاه تصویر برای دسترس‌پذیری و حالت آفلاین (الزامی است)."
+
+      - label: "مقیاس بزرگ‌تر تصویر (imageScale)"
+        name: "imageScale"
+        widget: "boolean"
+        required: false
+        default: false
+
+      - label: "نمایش در بخش ویژه (isFeatured)"
+        name: "isFeatured"
+        widget: "boolean"
+        required: false
+        default: false
+
+      - label: "انتخاب تحریریه (isEditorPick)"
+        name: "isEditorPick"
+        widget: "boolean"
+        required: false
+        default: false
+
+      - label: "نمایش در تازه‌ها (isRecent)"
+        name: "isRecent"
+        widget: "boolean"
+        required: false
+        default: false
+
+      - label: "برچسب‌ها (tags)"
+        name: "tags"
+        widget: "list"
+        required: true
+        min: 1
+        allow_add: true
+        hint: "حداقل یک برچسب کوتاه فارسی یا انگلیسی وارد کنید."
+
+      - label: "مقاله‌های مرتبط (relatedIds)"
+        name: "relatedIds"
+        widget: "relation"
+        collection: "articles"
+        value_field: "id"
+        display_fields:
+          - "title"
+        search_fields:
+          - "title"
+          - "id"
+        multiple: true
+        required: false
+        hint: "اختیاری. نباید شامل شناسهٔ همین مقاله یا مورد تکراری باشد."
+
+      - label: "منابع و مراجع (references)"
+        name: "references"
+        widget: "list"
+        required: true
+        min: 1
+        allow_add: true
+        label_singular: "منبع"
+        summary: "{{fields.title}} ({{fields.year}})"
+        fields:
+          - { label: "عنوان منبع (title)", name: "title", widget: "string", required: true }
+          - { label: "نویسنده یا سازمان (author)", name: "author", widget: "string", required: true }
+          - { label: "سال انتشار (year)", name: "year", widget: "string", required: true }
+          - { label: "ناشر یا منبع (source)", name: "source", widget: "string", required: true }
+
+      - label: "متن مقاله (body)"
+        name: "body"
+        widget: "markdown"
+        required: true
+        modes:
+          - "rich_text"
+          - "raw"
+        minimal: false
+        buttons:
+          - "heading-two"
+          - "bulleted-list"
+          - "bold"
+          - "italic"
+          - "code"
+          - "link"
+        editor_components:
+          - "faradid-definition"
+          - "faradid-note"
+          - "faradid-quote"
+          - "faradid-diagram"
+        hint: "برای افزودن تعریف، یادداشت، نقل‌قول یا نمودار از منوی درج (Insert) استفاده کنید. تگ‌های خام HTML مجاز نیستند."
+
+# Note: content/categories.json and content/topics.json are intentionally
+# code-managed (not editable in CMS) because category IDs are tightly coupled
+# to app theme tokens, SVG motifs, and cross-article validation.
