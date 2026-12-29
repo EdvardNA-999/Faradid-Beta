@@ -86,7 +86,6 @@ function baseSecurityHeaders(headers) {
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
   headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
-  headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
 }
 
 function safeJsonForScript(value) {
