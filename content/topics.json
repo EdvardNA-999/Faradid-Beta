@@ -1,30 +1,14 @@
 {
-  "discoveryAtlasImage": "images/discovery-network-atlas.jpg",
+  "discoveryAtlasImage": "",
   "suggestedTopics": [
-    "رمزنگاری سرتاسری",
-    "فراداده",
-    "WireGuard",
-    "هوش مصنوعی",
-    "کلید عمومی",
+    "امنیت دیجیتال",
+    "حریم خصوصی",
+    "رمزنگاری",
+    "VPN و پروکسی",
+    "شبکه و اینترنت",
     "متن‌باز",
-    "DNS",
-    "آزادی اینترنت",
-    "فیلترشکن مخرب"
+    "هوش مصنوعی",
+    "آزادی اینترنت"
   ],
-  "initialCollections": [
-    {
-      "id": "col-basics",
-      "name": "آغاز سفر دیجیتال",
-      "description": "مقاله‌های خواندنی برای ساختن پایه‌ای آرام و محکم",
-      "articleIds": ["e2ee-calm-guide", "packet-atlas"],
-      "createdAt": "۱۲ آذر ۱۴۰۵"
-    },
-    {
-      "id": "col-weekend",
-      "name": "مطالعه آخر هفته",
-      "description": "یادداشت‌های عمیق‌تر برای یک بعدازظهر خلوت",
-      "articleIds": ["asymmetric-math", "ai-quiet-literacy"],
-      "createdAt": "۲۰ آذر ۱۴۰۵"
-    }
-  ]
+  "initialCollections": []
 }

@@ -85,8 +85,8 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           {isEn ? 'Personal Library' : 'کتابخانه من'}
         </h1>
         <p className="text-[12.5px] text-[var(--text-muted)] mt-1">
-          {toPersianDigits(bookmarks.length, persianNumerals)} مقاله نشان‌شده ·{' '}
-          {toPersianDigits(offlineIds.length, persianNumerals)} نسخه آفلاین ·{' '}
+          {toPersianDigits(savedArticles.length, persianNumerals)} مقاله نشان‌شده ·{' '}
+          {toPersianDigits(offlineArticles.length, persianNumerals)} نسخه آفلاین ·{' '}
           {toPersianDigits(collections.length, persianNumerals)} مجموعه
         </p>
       </header>
@@ -366,6 +366,13 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   ذخیره مجموعه
                 </button>
               </form>
+            )}
+
+            {collections.length === 0 && !creatingCollection && (
+              <EmptyNotice
+                title="هنوز مجموعه‌ای نساخته‌اید"
+                body="با دکمهٔ بالا می‌توانید برای دسته‌بندی مطالب خواندنی خود مجموعه بسازید."
+              />
             )}
 
             {collections.map((col) => {

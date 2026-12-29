@@ -1,8 +1,35 @@
+# Dependencies & build output
 node_modules/
 build/
 dist/
 coverage/
-.DS_Store
 *.log
-.env*
+
+# Environment & local secrets (never commit)
+.env
+.env.*
 !.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# Cloudflare Wrangler / local CMS & auth state
+.wrangler/
+.mf/
+cms/.auth/
+cms/local-config.yml
+cms/admin/config.local.yml
+
+# Android / Capacitor build artifacts
+android/app/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# OS / Editor
+.DS_Store
+Thumbs.db

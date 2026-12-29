@@ -30,10 +30,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 }) => {
   const [confirmClear, setConfirmClear] = useState(false);
 
-  const offlineKb = ARTICLES.filter((a) => state.offlineIds.includes(a.id)).reduce(
-    (sum, a) => sum + a.sizeKb,
-    0,
-  );
+  const offlineArticles = ARTICLES.filter((a) => state.offlineIds.includes(a.id));
+  const offlineKb = offlineArticles.reduce((sum, a) => sum + a.sizeKb, 0);
 
   const themeOptions: { id: ThemeMode; label: string; icon: React.ReactNode }[] = [
     { id: 'light', label: 'روشن', icon: <Sun className="w-4 h-4" /> },
@@ -199,7 +197,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[13.5px] font-semibold text-[var(--text-ink)]">
-                  {toPersianDigits(state.offlineIds.length, state.persianNumerals)} مقاله ذخیره‌شده
+                  {toPersianDigits(offlineArticles.length, state.persianNumerals)} مقاله ذخیره‌شده
                 </p>
                 <p className="text-[11.5px] text-[var(--text-muted)] mt-0.5 tabular-nums">
                   {formatSize(offlineKb, state.persianNumerals)} از حافظه دستگاه
@@ -208,7 +206,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               {!confirmClear ? (
                 <button
                   type="button"
-                  disabled={state.offlineIds.length === 0}
+                  disabled={offlineArticles.length === 0}
                   onClick={() => setConfirmClear(true)}
                   className="px-3 py-2 rounded-xl text-[12px] font-medium border border-[var(--border-hairline)] text-[var(--accent-coral-ink)] disabled:opacity-40 flex items-center gap-1.5"
                 >

@@ -251,10 +251,22 @@ export const SearchView: React.FC<SearchViewProps> = ({
                 <path d="M22 44C32 34 48 34 58 44" stroke="var(--brand-forest)" strokeWidth="2.2" strokeLinecap="round" />
               </svg>
               <p className="text-[14px] font-bold text-[var(--text-forest)]">
-                نتیجه‌ای با این ترکیب پیدا نشد
+                {ARTICLES.length === 0
+                  ? isEn
+                    ? 'No entries published yet'
+                    : 'هنوز مدخلی برای جستجو منتشر نشده است'
+                  : isEn
+                    ? 'No matching results'
+                    : 'نتیجه‌ای با این ترکیب پیدا نشد'}
               </p>
               <p className="text-[12px] text-[var(--text-muted)] mt-1 leading-[1.8]">
-                واژه‌ی کوتاه‌تری امتحان کنید یا فیلتر سطح و دسته‌بندی را ساده‌تر نمایید.
+                {ARTICLES.length === 0
+                  ? isEn
+                    ? 'Once real articles are published, they will be searchable right here.'
+                    : 'پس از انتشار نخستین مقاله‌های فرادید، جستجو در عنوان، متن و منابع فعال خواهد شد.'
+                  : isEn
+                    ? 'Try a shorter keyword or simplify the filters.'
+                    : 'واژه‌ی کوتاه‌تری امتحان کنید یا فیلتر سطح و دسته‌بندی را ساده‌تر نمایید.'}
               </p>
             </div>
           ) : (

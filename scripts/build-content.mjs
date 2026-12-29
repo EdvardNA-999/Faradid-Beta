@@ -618,6 +618,7 @@ function validatePublicImagesDirectory() {
   if (!fs.existsSync(imagesDir)) return;
   const entries = fs.readdirSync(imagesDir, { withFileTypes: true });
   for (const entry of entries) {
+    if (entry.name === '.gitkeep') continue;
     const fileLabel = `public/images/${entry.name}`;
     if (entry.isDirectory()) {
       addWarning(fileLabel, 'media', 'Unexpected subdirectory inside public/images/. Keep uploaded images flat.');
@@ -697,7 +698,11 @@ function main() {
     .sort();
 
   if (mdFiles.length === 0) {
-    addError('content/articles/', 'files', 'No Markdown article files found.');
+    addWarning(
+      'content/articles/',
+      'files',
+      'No Markdown article files found; emitting a valid empty encyclopedia index.'
+    );
   }
 
   const parsedArticles = [];

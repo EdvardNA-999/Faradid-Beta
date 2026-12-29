@@ -43,18 +43,11 @@ const DEFAULT_STATE: FaradidState = {
   persianNumerals: true,
   distractionFree: false,
   language: 'fa',
-  bookmarks: ['e2ee-calm-guide', 'asymmetric-math'],
-  offlineIds: ['e2ee-calm-guide', 'packet-atlas'],
-  readingProgress: {
-    'e2ee-calm-guide': 38,
-    'asymmetric-math': 14,
-  },
-  history: [
-    { articleId: 'e2ee-calm-guide', timestamp: 'امروز · ۱۴:۱۲', progress: 38 },
-    { articleId: 'packet-atlas', timestamp: 'دیروز · ۲۱:۰۵', progress: 100 },
-    { articleId: 'asymmetric-math', timestamp: '۲۵ آذر · ۱۰:۳۰', progress: 14 },
-  ],
-  recentSearches: ['رمزنگاری سرتاسری', 'DNS', 'هوش مصنوعی'],
+  bookmarks: [],
+  offlineIds: [],
+  readingProgress: {},
+  history: [],
+  recentSearches: [],
   collections: INITIAL_COLLECTIONS,
   notifications: {
     weeklyDigest: true,
@@ -64,14 +57,47 @@ const DEFAULT_STATE: FaradidState = {
   },
 };
 
+const VALID_ARTICLE_IDS = new Set(ARTICLES.map((a) => a.id));
+
 function loadInitialState(): FaradidState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<FaradidState>;
+    const bookmarks = Array.isArray(parsed.bookmarks)
+      ? parsed.bookmarks.filter((id) => VALID_ARTICLE_IDS.has(id))
+      : [];
+    const offlineIds = Array.isArray(parsed.offlineIds)
+      ? parsed.offlineIds.filter((id) => VALID_ARTICLE_IDS.has(id))
+      : [];
+    const readingProgress: Record<string, number> = {};
+    if (parsed.readingProgress && typeof parsed.readingProgress === 'object') {
+      for (const [id, pct] of Object.entries(parsed.readingProgress)) {
+        if (VALID_ARTICLE_IDS.has(id) && typeof pct === 'number') {
+          readingProgress[id] = pct;
+        }
+      }
+    }
+    const history = Array.isArray(parsed.history)
+      ? parsed.history.filter((h) => h && VALID_ARTICLE_IDS.has(h.articleId))
+      : [];
+    const collections = Array.isArray(parsed.collections)
+      ? parsed.collections.map((c) => ({
+          ...c,
+          articleIds: Array.isArray(c.articleIds)
+            ? c.articleIds.filter((id) => VALID_ARTICLE_IDS.has(id))
+            : [],
+        }))
+      : DEFAULT_STATE.collections;
+
     return {
       ...DEFAULT_STATE,
       ...parsed,
+      bookmarks,
+      offlineIds,
+      readingProgress,
+      history,
+      collections,
       notifications: {
         ...DEFAULT_STATE.notifications,
         ...(parsed.notifications ?? {}),
@@ -114,7 +140,7 @@ export default function App() {
   const [state, setState] = useState<FaradidState>(loadInitialState);
   const [activeScreen, setActiveScreen] = useState<AppScreen>('home');
   const [prevScreen, setPrevScreen] = useState<AppScreen>('home');
-  const [activeArticleId, setActiveArticleId] = useState<string>(ARTICLES[0].id);
+  const [activeArticleId, setActiveArticleId] = useState<string | null>(ARTICLES[0]?.id ?? null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<CategoryId | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [systemDark, setSystemDark] = useState<boolean>(() =>
@@ -350,7 +376,10 @@ export default function App() {
     showToast('حافظه آفلاین پاک‌سازی شد');
   }, [showToast]);
 
-  const activeArticle = ARTICLES.find((a) => a.id === activeArticleId) ?? ARTICLES[0];
+  const activeArticle =
+    (activeArticleId ? ARTICLES.find((a) => a.id === activeArticleId) : undefined) ??
+    ARTICLES[0] ??
+    null;
 
   const studioNavItems: { id: StudioTab; label: string }[] = [
     { id: 'app', label: 'پیش‌نمایش اپ' },
@@ -417,8 +446,8 @@ export default function App() {
       {activeScreen === 'article' && (
         <ArticleView
           article={activeArticle}
-          isBookmarked={state.bookmarks.includes(activeArticle.id)}
-          isOffline={state.offlineIds.includes(activeArticle.id)}
+          isBookmarked={activeArticle ? state.bookmarks.includes(activeArticle.id) : false}
+          isOffline={activeArticle ? state.offlineIds.includes(activeArticle.id) : false}
           fontSize={state.fontSize}
           comfortableSpacing={state.comfortableSpacing}
           justifiedText={state.justifiedText}
@@ -426,7 +455,7 @@ export default function App() {
           distractionFree={state.distractionFree}
           language={state.language}
           collections={state.collections}
-          initialProgress={state.readingProgress[activeArticle.id] ?? 10}
+          initialProgress={activeArticle ? (state.readingProgress[activeArticle.id] ?? 10) : 0}
           onBack={() => setActiveScreen(prevScreen === 'article' ? 'home' : prevScreen)}
           onToggleBookmark={toggleBookmark}
           onToggleOffline={toggleOffline}
@@ -624,31 +653,37 @@ export default function App() {
                 style={{ backgroundColor: 'var(--bg-surface)' }}
               >
                 <p className="text-[13px] font-bold text-[var(--text-forest)]">
-                  باز کردن مستقیم مقاله‌های مصور
+                  مدخل‌های منتشرشده
                 </p>
-                <div className="divide-y divide-[var(--border-hairline)]">
-                  {ARTICLES.slice(0, 4).map((art) => (
-                    <button
-                      key={art.id}
-                      type="button"
-                      onClick={() => openArticle(art.id)}
-                      className="w-full py-2.5 text-start flex items-center justify-between gap-2 text-[12.5px] hover:text-[var(--brand-green)] transition-colors"
-                    >
-                      <span
-                        className={`truncate ${
-                          activeScreen === 'article' && activeArticleId === art.id
-                            ? 'font-bold text-[var(--brand-green)]'
-                            : 'text-[var(--text-ink)]'
-                        }`}
+                {ARTICLES.length === 0 ? (
+                  <p className="text-[12.5px] leading-[1.85] text-[var(--text-muted)]">
+                    نخستین مدخل‌های فرادید در دست نگارش و بازبینی هستند و به‌زودی منتشر می‌شوند.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-[var(--border-hairline)]">
+                    {ARTICLES.slice(0, 4).map((art) => (
+                      <button
+                        key={art.id}
+                        type="button"
+                        onClick={() => openArticle(art.id)}
+                        className="w-full py-2.5 text-start flex items-center justify-between gap-2 text-[12.5px] hover:text-[var(--brand-green)] transition-colors"
                       >
-                        {art.title}
-                      </span>
-                      <span className="text-[11px] text-[var(--text-muted)] shrink-0 tabular-nums">
-                        {toPersianDigits(art.readTimeMin, state.persianNumerals)} د
-                      </span>
-                    </button>
-                  ))}
-                </div>
+                        <span
+                          className={`truncate ${
+                            activeScreen === 'article' && activeArticleId === art.id
+                              ? 'font-bold text-[var(--brand-green)]'
+                              : 'text-[var(--text-ink)]'
+                          }`}
+                        >
+                          {art.title}
+                        </span>
+                        <span className="text-[11px] text-[var(--text-muted)] shrink-0 tabular-nums">
+                          {toPersianDigits(art.readTimeMin, state.persianNumerals)} د
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Live Preference Summary */}

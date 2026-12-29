@@ -19,7 +19,7 @@ import { ArticleDiagram } from '../ArticleDiagrams';
 import { MixedText } from '../MixedText';
 
 interface ArticleViewProps {
-  article: Article;
+  article: Article | null;
   isBookmarked: boolean;
   isOffline: boolean;
   fontSize: FontSizeOption;
@@ -80,24 +80,72 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
   const [showTextSheet, setShowTextSheet] = useState(false);
   const [showCollectionSheet, setShowCollectionSheet] = useState(false);
 
-  const category = CATEGORIES.find((c) => c.id === article.categoryId);
+  const category = article ? CATEGORIES.find((c) => c.id === article.categoryId) : undefined;
   const isEn = language === 'en';
 
   const headings = useMemo(
     () =>
-      article.blocks.filter(
-        (b): b is { type: 'heading'; id: string; text: string } => b.type === 'heading',
-      ),
+      article
+        ? article.blocks.filter(
+            (b): b is { type: 'heading'; id: string; text: string } => b.type === 'heading',
+          )
+        : [],
     [article],
   );
 
   const relatedArticles = useMemo(
     () =>
-      article.relatedIds
-        .map((id) => ARTICLES.find((a) => a.id === id))
-        .filter((a): a is Article => Boolean(a)),
+      article
+        ? article.relatedIds
+            .map((id) => ARTICLES.find((a) => a.id === id))
+            .filter((a): a is Article => Boolean(a))
+        : [],
     [article],
   );
+
+  if (!article) {
+    return (
+      <div className="relative h-full flex flex-col bg-[var(--bg-canvas)] animate-fade-rise">
+        <header className="shrink-0 z-20 backdrop-blur-md bg-[var(--bg-canvas)]/92 border-b border-[var(--border-hairline)]">
+          <div className="px-2.5 h-[54px] flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="بازگشت"
+              className="w-11 h-11 rounded-full flex items-center justify-center text-[var(--text-ink)] hover:bg-[var(--bg-recessed)]"
+            >
+              <ArrowRight className="w-5 h-5" />
+            </button>
+            <span className="text-[15px] font-bold text-[var(--text-forest)]">
+              {isEn ? 'Entry unavailable' : 'مدخل در دسترس نیست'}
+            </span>
+          </div>
+        </header>
+        <div className="flex-1 flex items-center justify-center p-6">
+          <div
+            className="w-full rounded-[24px] p-6 border border-[var(--border-hairline)] text-center"
+            style={{ backgroundColor: 'var(--bg-surface)' }}
+          >
+            <h1 className="text-[16px] font-bold text-[var(--text-forest)]">
+              {isEn ? 'No entry published yet' : 'هنوز مدخلی منتشر نشده است'}
+            </h1>
+            <p className="mt-2 text-[13px] leading-[1.85] text-[var(--text-muted)]">
+              {isEn
+                ? 'This entry is not available or has been removed. Return to the encyclopedia to browse upcoming topics.'
+                : 'این مدخل در دسترس نیست یا هنوز منتشر نشده است. می‌توانید به خانه یا دانشنامه بازگردید.'}
+            </p>
+            <button
+              type="button"
+              onClick={onBack}
+              className="mt-5 px-5 py-2.5 rounded-xl bg-[var(--brand-forest)] text-[var(--text-on-brand)] text-[12.5px] font-semibold"
+            >
+              {isEn ? 'Go back' : 'بازگشت'}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const el = e.currentTarget;
