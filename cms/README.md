@@ -42,9 +42,9 @@
 
 1. به **GitHub → Settings → Developer settings → GitHub Apps → New GitHub App** بروید.
 2. نام: مثلاً `FARADID CMS`.
-3. **Homepage URL**: نشانی Worker خود (مثلاً `https://cms.example.org` یا `https://faradid-cms.<your-subdomain>.workers.dev`).
+3. **Homepage URL**: نشانی Worker خود: `https://faradid-cms.nomins.workers.dev`
 4. **Callback URL**: دقیقاً همان نشانی به‌همراه `/callback`:
-   `https://faradid-cms.<your-subdomain>.workers.dev/callback`
+   `https://faradid-cms.nomins.workers.dev/callback`
 5. گزینهٔ **Expire user authorization tokens** را فعال نگه دارید.
 6. بخش **Repository permissions**:
    - **Contents:** `Read and write`
@@ -63,15 +63,15 @@
 
 ### گام ۲: تنظیم نشانی دامنه در فایل‌های مخزن
 
-پیش از دیپلوی، مقدار `YOUR-SUBDOMAIN` (یا دامنهٔ اختصاصی خودتان) را در این دو فایل جایگزین کنید:
+نشانی دامنهٔ فعلی Worker در این دو فایل تنظیم شده است (اگر در آینده دامنهٔ اختصاصی متصل کردید، هر دو را هم‌زمان تغییر دهید):
 
 1. **`wrangler.jsonc`**:
-   - مقدار `"ALLOWED_DOMAINS"` را دقیقاً برابر نام میزبان Worker بگذارید (بدون `https://` و بدون `*`). مثال:
-     `"ALLOWED_DOMAINS": "cms.faradid.example"`
+   - مقدار `"ALLOWED_DOMAINS"` باید دقیقاً برابر نام میزبان Worker باشد (بدون `https://` و بدون `*`):
+     `"ALLOWED_DOMAINS": "faradid-cms.nomins.workers.dev"`
    - اگر دامنهٔ اختصاصی دارید، بخش `routes` را از حالت کامنت خارج و تنظیم کنید.
 2. **`cms/admin/config.yml`**:
-   - مقدار `base_url` را دقیقاً برابر نشانی Worker بگذارید. مثال:
-     `base_url: https://cms.faradid.example`
+   - مقدار `base_url` باید دقیقاً برابر نشانی Worker باشد:
+     `base_url: https://faradid-cms.nomins.workers.dev`
 
 ---
 

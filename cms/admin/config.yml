@@ -6,9 +6,8 @@ backend:
   name: github
   repo: EdvardNA-999/Faradid-Beta
   branch: main
-  # Replace YOUR-SUBDOMAIN or use your custom CMS domain (e.g. https://cms.example.org).
   # Must point to the SAME single Cloudflare Worker serving this admin page.
-  base_url: https://faradid-cms.YOUR-SUBDOMAIN.workers.dev
+  base_url: https://faradid-cms.nomins.workers.dev
   auth_endpoint: auth
   # Editorial preview link target (optional; replace with your web deployment URL if any)
   # site_domain: cms.example.org

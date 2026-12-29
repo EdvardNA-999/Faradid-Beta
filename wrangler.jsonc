@@ -17,7 +17,7 @@
   // Replace with your real workers.dev hostname or custom CMS domain.
   // Multiple exact hostnames can be comma-separated (no wildcards).
   "vars": {
-    "ALLOWED_DOMAINS": "faradid-cms.YOUR-SUBDOMAIN.workers.dev"
+    "ALLOWED_DOMAINS": "faradid-cms.nomins.workers.dev"
   },
   // Optional: uncomment once you attach a custom domain in Cloudflare.
   // "routes": [
