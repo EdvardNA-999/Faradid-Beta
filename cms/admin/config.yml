@@ -93,14 +93,20 @@ collections:
         widget: "select"
         required: true
         options:
-          - { label: "امنیت دیجیتال (digital-security)", value: "digital-security" }
+          - {
+              label: "امنیت دیجیتال (digital-security)",
+              value: "digital-security",
+            }
           - { label: "حریم خصوصی (privacy)", value: "privacy" }
           - { label: "شبکه و اینترنت (networking)", value: "networking" }
           - { label: "VPN و پروکسی (vpn-proxy)", value: "vpn-proxy" }
           - { label: "رمزنگاری (cryptography)", value: "cryptography" }
           - { label: "ابزارهای متن‌باز (open-source)", value: "open-source" }
           - { label: "هوش مصنوعی (ai)", value: "ai" }
-          - { label: "آزادی اینترنت (internet-freedom)", value: "internet-freedom" }
+          - {
+              label: "آزادی اینترنت (internet-freedom)",
+              value: "internet-freedom",
+            }
 
       - label: "نویسنده (author)"
         name: "author"
@@ -150,7 +156,7 @@ collections:
         name: "image"
         widget: "image"
         required: false
-        allow_multiple: false
+        multiple: false
         choose_url: false
         accept: "image/jpeg,image/png,image/webp"
         hint: "اختیاری. قالب WebP (کمتر از ۳۰۰ کیلوبایت) پیشنهاد می‌شود؛ سقف مجاز ۱٫۵ مگابایت. فایل SVG مجاز نیست."
@@ -216,10 +222,30 @@ collections:
         label_singular: "منبع"
         summary: "{{fields.title}} ({{fields.year}})"
         fields:
-          - { label: "عنوان منبع (title)", name: "title", widget: "string", required: true }
-          - { label: "نویسنده یا سازمان (author)", name: "author", widget: "string", required: true }
-          - { label: "سال انتشار (year)", name: "year", widget: "string", required: true }
-          - { label: "ناشر یا منبع (source)", name: "source", widget: "string", required: true }
+          - {
+              label: "عنوان منبع (title)",
+              name: "title",
+              widget: "string",
+              required: true,
+            }
+          - {
+              label: "نویسنده یا سازمان (author)",
+              name: "author",
+              widget: "string",
+              required: true,
+            }
+          - {
+              label: "سال انتشار (year)",
+              name: "year",
+              widget: "string",
+              required: true,
+            }
+          - {
+              label: "ناشر یا منبع (source)",
+              name: "source",
+              widget: "string",
+              required: true,
+            }
 
       - label: "متن مقاله (body)"
         name: "body"
