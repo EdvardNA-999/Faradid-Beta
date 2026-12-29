@@ -9,7 +9,7 @@ difficulty: beginner
 readTimeMin: 5
 publishedDate: 23 اردیبهشت
 updatedDate: 24 اردیبهشت
-imageAlt: ''
+imageAlt: تصویر درخت
 imageScale: false
 isFeatured: false
 isEditorPick: false
